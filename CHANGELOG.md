@@ -2,6 +2,12 @@
 
 Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entries before 1.10.0 keep the names they were released under. Versions follow the rules in `CONVENTIONS.md`: renaming or removing a semantic token is major, adding tokens, components or icons is minor, and changing a value or fixing a description is a patch. `npm run build` fails if the version in `package.json` has no entry here.
 
+## [1.27.2] - 2026-12-06
+
+### Fixed
+- Header nav links are 40px tall (`size.target.control`), the same as the search field, so a docs header's links and search line up. Their side padding is unchanged.
+- A focused nav link's focus ring is no longer cut off at the top and bottom. The nav list scrolls sideways when it has to, which clipped the ring; it now keeps room for the ring inside it, without moving the links or changing the header's height.
+
 ## [1.27.1] - 2026-11-19
 
 ### Fixed

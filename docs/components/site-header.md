@@ -188,7 +188,8 @@ Copy the snippet as it is: the build fails if this doc and `js/theme-init.js` di
 
 - The skip link is the first focusable element and targets `<main id="main">`.
 - `<nav aria-label="Main">`; only one nav per page uses that label.
-- Nav links, the toggle and the menu control are 44px (`size.target.touch`); the toggle is a pill with equal sides, so it renders as a circle.
+- Nav links are 40px (`size.target.control`), the height of the search field, so the two line up in a docs header. The toggle and the menu control are 44px (`size.target.touch`); the toggle is a pill with equal sides, so it renders as a circle.
+- The nav list scrolls sideways when it's too long for its row, and keeps room for the focus ring inside it, so a focused link's ring isn't cut off.
 - The menu's control is named "Menu" (`aria-label` on its summary), and its icon changes to a cross while it is open; "On this page" is named by its text. Both are `<details>`, so Enter or Space opens them without script, and the browser announces whether they are expanded.
 - While the menu is open, the page behind it doesn't scroll. With `dist/codex.js`, Escape closes an open menu or panel and returns focus to its control.
 - The toggle's `aria-label` is its action ("Switch to light theme"); the visible tooltip repeats it and is `aria-hidden`. Escape hides the tooltip without moving the pointer (see `tooltip.md`).
