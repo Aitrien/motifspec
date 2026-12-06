@@ -2,7 +2,7 @@
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Yarndings 12"; src: url("../fonts/yarndings-12-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 
-/* MotifSpec 1.27.2 — generated from tokens/*.json. Do not edit.
+/* MotifSpec 1.27.3 — generated from tokens/*.json. Do not edit.
    Themes: semantic colours use light-dark(); color-scheme follows the system unless
    <html data-theme="light|dark"> pins it. --cx-primitive-* are for this file only. */
 :root {
@@ -872,6 +872,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
   :root:not([data-theme="light"]) .cx-theme-toggle [data-icon="to-dark"] { display: none; }
   :root:not([data-theme="light"]) .cx-theme-toggle [data-icon="to-light"] { display: inline-block; }
 }
+/* While the theme changes, nothing eases: dist/codex.js sets data-theme-switching on <html> for that frame, so a control with
+   a colour transition changes with the rest of the page instead of after it. Hover and focus keep their transitions. */
+:root[data-theme-switching] :is(*, *::before, *::after) { transition: none !important; }
 
 /* Tooltip: a short label for an icon-only control, shown on hover and keyboard focus. */
 .cx-tooltip {
