@@ -2,7 +2,7 @@
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Yarndings 12"; src: url("../fonts/yarndings-12-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 
-/* MotifSpec 1.27.1 — generated from tokens/*.json. Do not edit.
+/* MotifSpec 1.27.2 — generated from tokens/*.json. Do not edit.
    Themes: semantic colours use light-dark(); color-scheme follows the system unless
    <html data-theme="light|dark"> pins it. --cx-primitive-* are for this file only. */
 :root {
@@ -833,12 +833,18 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* A relative offset, not a margin: it moves the links without changing the row's width, so it can't change whether
    the header wraps. */
 .cx-header[data-wrapped] .cx-nav { position: relative; inset-inline-start: calc(var(--_nav-pad) * -1); }
-.cx-nav ul { display: flex; gap: 0 var(--cx-space-inline-xs); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+/* The list scrolls sideways when it has to, which clips whatever is drawn outside it. Its padding is as wide as the
+   focus ring and its offset, and a matching negative margin keeps it in place, so a focused link's ring shows whole. */
+.cx-nav ul {
+  --_ring: calc(var(--cx-border-focus-width) + var(--cx-border-focus-offset));
+  display: flex; gap: 0 var(--cx-space-inline-xs); margin: calc(var(--_ring) * -1); padding: var(--_ring);
+  list-style: none; overflow-x: auto; scrollbar-width: thin;
+}
 .cx-nav li { flex: none; }
 .cx-nav a {
   /* Halfway between inset-sm and inset-md, so Work, Writing, About, the pause control and the toggle fit one row on a
-     360px phone; narrower than that, the list scrolls inside its row. */
-  display: inline-flex; align-items: center; min-height: var(--cx-size-target-touch); padding-inline: var(--_nav-pad);
+     360px phone; narrower than that, the list scrolls inside its row. As tall as the search field beside it. */
+  display: inline-flex; align-items: center; min-height: var(--cx-size-target-control); padding-inline: var(--_nav-pad);
   border-radius: var(--cx-radius-pill); color: var(--cx-color-text-secondary); text-decoration: none; font-weight: var(--cx-font-weight-ui);
   transition: color var(--cx-motion-duration-fast) var(--cx-motion-easing-standard), background-color var(--cx-motion-duration-fast) var(--cx-motion-easing-standard);
 }
