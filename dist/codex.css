@@ -884,6 +884,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
   :root:not([data-theme="light"]) .cx-theme-toggle [data-icon="to-dark"] { display: none; }
   :root:not([data-theme="light"]) .cx-theme-toggle [data-icon="to-light"] { display: inline-block; }
 }
+/* While the theme changes, nothing eases: dist/codex.js sets data-theme-switching on <html> for that frame, so a control with
+   a colour transition changes with the rest of the page instead of after it. Hover and focus keep their transitions. */
+:root[data-theme-switching] :is(*, *::before, *::after) { transition: none !important; }
 
 /* Tooltip: a short label for an icon-only control, shown on hover and keyboard focus. */
 .cx-tooltip {
