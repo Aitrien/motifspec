@@ -1,11 +1,9 @@
 {{- /* The landing page (docs/layouts/documentation.md, Landing): the statement on the frost with the call to action
-       to Getting started, why MotifSpec exists (this page's content), then the way into each section. */ -}}
+       to Getting started and the product's status, why MotifSpec exists (this page's content and its why cards), the
+       steps to start, then the way into each section. The cards are feature cards (feature-card.md). */ -}}
 {{ define "main" }}
 <div class="cx-container cx-container--wide">
-  <section class="cx-page-head" aria-labelledby="statement-title">
-    {{- with .Params.eyebrow }}
-    <p class="cx-eyebrow">{{ . }}</p>
-    {{- end }}
+  <section class="cx-page-head cx-page-head--landing" aria-labelledby="statement-title">
     <h1 class="cx-display" id="statement-title">{{ .Params.statement }}</h1>
     <p class="cx-lede">{{ .Description }}</p>
     <div class="cx-actions">
@@ -16,24 +14,50 @@
       <a class="cx-button" href="{{ .RelPermalink }}">Browse components</a>
       {{- end }}
     </div>
+    {{- with .Params.status }}
+    <p class="cx-page-head__note"><span class="cx-status cx-status--info">{{ .label }}</span> <span>{{ .text }}</span></p>
+    {{- end }}
   </section>
 
   <section class="cx-section" id="why" aria-labelledby="why-title">
     <div class="cx-section__head">
       {{ partial "motifspec/section-heading.html" (dict "id" "why" "title" "Why MotifSpec") }}
     </div>
-    <div class="cx-prose">
-      {{ .Content }}
+    <div class="cx-stack">
+      {{- /* The page's own Markdown, set as a lede; replaceRE returns a string, so it is marked safe again. */}}
+      {{ .Content | replaceRE `<p>` `<p class="cx-lede">` | safeHTML }}
+      <ul class="cx-features" role="list">
+        {{- range .Params.why }}
+        {{- $to := site.GetPage .page }}
+        {{- if not $to }}{{ errorf "home: the why card %q links to %q, which isn't a page." .title .page }}{{ end }}
+        {{ partial "motifspec/feature-card.html" (dict "icon" .icon "title" .title "text" .text "href" $to.RelPermalink "more" $to.LinkTitle) }}
+        {{- end }}
+      </ul>
     </div>
+  </section>
+
+  <section class="cx-section" id="start" aria-labelledby="start-title">
+    <div class="cx-section__head">
+      {{ partial "motifspec/section-heading.html" (dict "id" "start" "title" "Start in three steps") }}
+    </div>
+    <ol class="cx-features" role="list">
+      {{- range $i, $step := .Params.steps }}
+      {{- $to := site.GetPage $step.page }}
+      {{- if not $to }}{{ errorf "home: the step %q links to %q, which isn't a page." $step.title $step.page }}{{ end }}
+      {{ partial "motifspec/feature-card.html" (dict "number" (printf "%02d" (add $i 1)) "title" $step.title "text" $step.text "href" $to.RelPermalink) }}
+      {{- end }}
+    </ol>
   </section>
 
   <section class="cx-section" id="sections" aria-labelledby="sections-title">
     <div class="cx-section__head">
       {{ partial "motifspec/section-heading.html" (dict "id" "sections" "title" "Where to go") }}
     </div>
-    <div class="cx-prose">
-      {{ partial "page-list.html" .Sections.ByWeight }}
-    </div>
+    <ul class="cx-features" role="list">
+      {{- range .Sections.ByWeight }}
+      {{ partial "motifspec/feature-card.html" (dict "title" .Title "text" (.Params.card | default .Description) "href" .RelPermalink) }}
+      {{- end }}
+    </ul>
   </section>
 </div>
 {{- /* motifspec.com was a single page until 1.20.0. Its section links, such as motifspec.com/#components, go to the

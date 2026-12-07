@@ -122,6 +122,7 @@ Every partial below is called as `partial "motifspec/<name>.html" <context>`.
 | `article.html` | `prose.md`, `table-of-contents.md`, `ornament.md` | `dict "page" . "toc" "always"`, `"auto"` (the TOC at three or more h2s) or `"never"` (for a page such as a changelog, whose headings repeat). Ends the prose with the end mark, so the content must end with a paragraph; on a documentation site, no end mark (`docs/layouts/documentation.md`, Decoration). |
 | `project-card.html` | `project-card.md` | `dict "page" . "level" 2` (the heading level that fits the page outline; default 3). |
 | `post-list-item.html` | `post-list-item.md` | `dict "page" . "level" 3`. Writes an `<li>`, so put it in `<ol class="cx-posts">`. |
+| `feature-card.html` | `feature-card.md` | `dict "title" "…"`, plus `"text"` (Markdown), `"icon"` (a key listed for feature cards) or `"number"` (`"01"`), `"label"`, `"level"` (default 3), and either `"href"` (on the title, or on a line at the foot named by `"more"`) or `"actions"`: a slice of `dict "text" "…" "href" "…"` with `"primary" true` or `"external" true`. Writes an `<li>`, so put it in `<ul class="cx-features" role="list">`, or an `<ol>` for steps. |
 | `accession/label.html` | `accession-label.md` | `dict "page" . "variant" "lead"` above the title, or `"card"` after the article (shown on a phone). |
 | `accession/id.html` | `accession-label.md` | A page. The compact number, date and reading time line. |
 | `accession/status.html` | `accession-label.md` | `live`, `building` or `archived`. |

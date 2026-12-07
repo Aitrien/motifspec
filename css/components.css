@@ -641,6 +641,16 @@ a.cx-tag:hover { border-color: var(--cx-color-accent-border); color: var(--cx-co
 
 /* ------------------------------------------------------------ page heading */
 .cx-page-head { display: flex; flex-direction: column; gap: var(--cx-space-stack-md); padding-block: var(--cx-space-section-sm) var(--cx-space-stack-lg); }
+/* A landing page's statement: the heading and lede together, then the actions and any note a step further apart, and a
+   section's space before what follows. */
+.cx-page-head--landing { padding-block-end: var(--cx-space-section-sm); }
+.cx-page-head--landing > .cx-lede ~ * { margin-block-start: calc(var(--cx-space-stack-lg) - var(--cx-space-stack-md)); }
+/* A short note under the statement, such as the product's status: a status label, then a sentence. */
+.cx-page-head__note {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cx-space-stack-xs) var(--cx-space-inline-sm); margin: 0; max-width: var(--cx-size-measure-prose);
+  color: var(--cx-color-text-secondary); font-size: var(--cx-font-size-small);
+}
+.cx-page-head__note > :last-child { flex: 1 1 var(--cx-size-column-sidebar); }
 .cx-page-head h1, .cx-h1 {
   margin: 0; max-width: var(--cx-size-measure-code);
   font-family: var(--cx-font-family-display); font-size: var(--cx-font-size-heading-1); font-weight: var(--cx-font-weight-display);
@@ -1043,7 +1053,8 @@ html:has(.cx-dialog[open]) { overflow: hidden; }
 .cx-card__body { display: flex; flex: 1; flex-direction: column; gap: var(--cx-space-stack-sm); padding: var(--cx-space-inset-md); }
 .cx-card__title { margin: 0; font-size: var(--cx-font-size-heading-4); font-weight: var(--cx-font-weight-heading); line-height: var(--cx-font-line-height-heading); letter-spacing: var(--cx-font-tracking-heading); }
 .cx-card__link { color: var(--cx-color-text-primary); text-decoration: none; }
-.cx-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* The link covers the whole card, its border included, so the border is part of what can be hovered and clicked. */
+.cx-card__link::after { content: ""; position: absolute; inset: calc(var(--cx-border-width-hairline) * -1); z-index: 1; }
 .cx-card__link:hover, .cx-card__link:focus-visible { text-decoration: underline; text-decoration-thickness: var(--cx-border-width-hairline); text-underline-offset: var(--cx-space-inline-xs); }
 .cx-card__link:focus-visible { outline: none; }
 .cx-card:has(.cx-card__link:focus-visible) { outline: var(--cx-border-focus-width) solid var(--cx-color-focus-ring); outline-offset: var(--cx-border-focus-offset); }
@@ -1063,12 +1074,52 @@ html:has(.cx-dialog[open]) { overflow: hidden; }
 .cx-post__main { flex: 1 1 var(--cx-size-column-card); min-width: 0; display: flex; flex-direction: column; gap: var(--cx-space-stack-sm); }
 .cx-post__title { margin: 0; font-size: var(--cx-font-size-heading-4); font-weight: var(--cx-font-weight-heading); line-height: var(--cx-font-line-height-heading); letter-spacing: var(--cx-font-tracking-heading); }
 .cx-post__title a { color: var(--cx-color-text-primary); text-decoration: none; }
-.cx-post__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* Down over the row's bottom border too, so the whole row, border included, is the link. */
+.cx-post__title a::after { content: ""; position: absolute; inset: 0 0 calc(var(--cx-border-width-hairline) * -1); z-index: 1; }
 .cx-post__title a:hover { text-decoration: underline; text-decoration-thickness: var(--cx-border-width-hairline); text-underline-offset: var(--cx-space-inline-xs); }
 .cx-post__title a:focus-visible { outline: none; }
 .cx-post:has(.cx-post__title a:focus-visible) { outline: var(--cx-border-focus-width) solid var(--cx-color-focus-ring); outline-offset: calc(var(--cx-border-focus-offset) * -1); }
 .cx-post__summary { margin: 0; color: var(--cx-color-text-secondary); font-size: var(--cx-font-size-small); max-width: var(--cx-size-measure-prose); }
 .cx-posts__year { margin: var(--cx-space-stack-lg) 0 0; padding: var(--cx-space-inset-sm); font-family: var(--cx-font-family-mono); font-size: var(--cx-font-size-small); font-weight: var(--cx-font-weight-ui); color: var(--cx-color-text-secondary); font-variant-numeric: tabular-nums; border-bottom: var(--cx-border-width-hairline) solid var(--cx-color-border-default); }
+
+/* ------------------------------------------------------------ feature card */
+/* One idea or one destination in a short block: an optional head (a mark and a label), a title, a sentence or two, and
+   either one link that covers the card or the card's own actions. A set uses one kind of mark (icons, or numbers for
+   steps in order) or none. */
+.cx-features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cx-size-column-sidebar)), 1fr));
+  gap: var(--cx-space-gutter-grid); margin: 0; padding: 0; list-style: none;
+}
+.cx-feature {
+  position: relative; display: flex; flex-direction: column; gap: var(--cx-space-stack-sm); height: 100%;
+  padding: var(--cx-space-inset-lg); border: var(--cx-border-width-hairline) solid var(--cx-color-border-default); background: var(--cx-color-surface-raised);
+  transition: border-color var(--cx-motion-duration-fast) var(--cx-motion-easing-standard);
+}
+.cx-feature:has(.cx-feature__link):hover, .cx-feature:has(.cx-feature__link):focus-within { border-color: var(--cx-color-border-strong); }
+/* The head: the mark, and beside it an optional label for what kind of thing the card is about. */
+.cx-feature__head { display: flex; align-items: center; gap: var(--cx-space-inline-md); margin-block-end: var(--cx-space-stack-xs); }
+.cx-feature__mark {
+  flex: none; display: inline-grid; place-items: center; inline-size: var(--cx-size-target-control); block-size: var(--cx-size-target-control);
+  background: var(--cx-color-surface-selected); color: var(--cx-color-text-accent);
+  font-family: var(--cx-font-family-mono); font-size: var(--cx-font-size-label); letter-spacing: var(--cx-font-tracking-label);
+}
+.cx-feature__mark .cx-icon { inline-size: var(--cx-size-icon-lg); block-size: var(--cx-size-icon-lg); }
+.cx-feature__label { color: var(--cx-color-text-muted); font-family: var(--cx-font-family-mono); font-size: var(--cx-font-size-label); letter-spacing: var(--cx-font-tracking-label); text-transform: uppercase; }
+.cx-feature__title { margin: 0; font-size: var(--cx-font-size-heading-4); font-weight: var(--cx-font-weight-heading); line-height: var(--cx-font-line-height-heading); letter-spacing: var(--cx-font-tracking-heading); }
+.cx-feature__text { margin: 0; max-width: var(--cx-size-measure-caption); color: var(--cx-color-text-secondary); font-size: var(--cx-font-size-small); }
+/* A linked card: its one link, the title or a line at its foot, covers the whole card, border included. */
+.cx-feature__link { color: var(--cx-color-text-primary); text-decoration: none; }
+.cx-feature__link::after { content: ""; position: absolute; inset: calc(var(--cx-border-width-hairline) * -1); z-index: 1; }
+.cx-feature__link:hover, .cx-feature__link:focus-visible { text-decoration: underline; text-decoration-thickness: var(--cx-border-width-hairline); text-underline-offset: var(--cx-space-inline-xs); }
+.cx-feature__link:focus-visible { outline: none; }
+.cx-feature:has(.cx-feature__link:focus-visible) { outline: var(--cx-border-focus-width) solid var(--cx-color-focus-ring); outline-offset: var(--cx-border-focus-offset); }
+.cx-feature__more {
+  display: inline-flex; align-items: center; gap: var(--cx-space-inline-xs); margin-top: auto; padding-top: var(--cx-space-stack-sm);
+  font-size: var(--cx-font-size-small); font-weight: var(--cx-font-weight-strong);
+}
+/* A card with actions: a primary button and at most one other link, at its foot. The card itself isn't a link. */
+.cx-feature__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cx-space-stack-sm) var(--cx-space-inline-lg); margin-top: auto; padding-top: var(--cx-space-stack-sm); }
+.cx-feature__actions .cx-link { font-size: var(--cx-font-size-small); }
 
 /* ------------------------------------------------------------ pagination */
 .cx-pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); border: var(--cx-border-width-hairline) solid var(--cx-color-border-default); background: var(--cx-color-surface-raised); }
