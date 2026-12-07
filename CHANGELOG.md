@@ -13,6 +13,10 @@ Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entri
 
 ### Changed
 - The docs shell's columns are `space.section.md` apart (was `space.gutter.grid` between the navigation and the page), and so are the article and "On this page" inside it. At 1600px the article column is 831px wide, up from 551px; prose still stops at `size.measure.prose`.
+## [1.27.3] - 2026-12-06
+
+### Fixed
+- Changing the theme no longer leaves buttons, tags, links and nav pills easing into their new colours after the rest of the page has changed. `dist/codex.js` sets `data-theme-switching` on `<html>` while the new theme is applied, which turns every transition off, and removes it two frames later, so the whole page changes in one frame and hover and focus still ease. It does the same when the page follows the system and the system's theme changes, and in component previews.
 
 ## [1.27.2] - 2026-12-06
 
