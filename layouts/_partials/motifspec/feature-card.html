@@ -1,0 +1,40 @@
+{{- /* feature-card.md: one card, an <li> for a <ul class="cx-features" role="list"> (or <ol> for steps). Context: dict
+       "title" "…", plus any of: "text"; "icon" (a key from icons/manifest.json listed for feature cards) or "number"
+       ("01"); "label"; and either "href" (the card's one link: on the title, or on a line at its foot when "more" names
+       where it goes) or "actions", a slice of dicts with "text", "href", and "primary" true for the one primary button
+       or "external" true for a link that leaves the site; and "level", the title's heading level (default 3). */ -}}
+{{- if not .title }}{{ errorf "motifspec/feature-card.html: a card needs a \"title\"." }}{{ end }}
+{{- if and .href .actions }}{{ errorf "motifspec/feature-card.html: %q has both \"href\" and \"actions\"; a card is either one link or has its own actions." .title }}{{ end }}
+{{- if and .icon .number }}{{ errorf "motifspec/feature-card.html: %q has both \"icon\" and \"number\"; a card's mark is one or the other." .title }}{{ end }}
+{{- $h := .level | default 3 }}
+<li class="cx-feature">
+  {{- if or .icon .number .label }}
+  <div class="cx-feature__head">
+    {{- with .icon }}<span class="cx-feature__mark"><svg class="cx-icon" aria-hidden="true" focusable="false"><use href="#cx-icon-{{ . }}"></use></svg></span>{{ end }}
+    {{- with .number }}<span class="cx-feature__mark" aria-hidden="true">{{ . }}</span>{{ end }}
+    {{- with .label }}<span class="cx-feature__label">{{ . }}</span>{{ end }}
+  </div>
+  {{- end }}
+  {{- if and .href (not .more) }}
+  <h{{ $h }} class="cx-feature__title"><a class="cx-feature__link" href="{{ .href }}">{{ .title }}</a></h{{ $h }}>
+  {{- else }}
+  <h{{ $h }} class="cx-feature__title">{{ .title }}</h{{ $h }}>
+  {{- end }}
+  {{- with .text }}
+  <p class="cx-feature__text">{{ . | markdownify }}</p>
+  {{- end }}
+  {{- if and .href .more }}
+  <a class="cx-feature__link cx-feature__more" href="{{ .href }}">{{ .more }}<svg class="cx-icon cx-icon--sm" aria-hidden="true" focusable="false"><use href="#cx-icon-arrow-forward"></use></svg></a>
+  {{- end }}
+  {{- with .actions }}
+  <div class="cx-feature__actions">
+    {{- range . }}
+    {{- if .primary }}
+    <a class="cx-button cx-button--primary" href="{{ .href }}">{{ .text }} <svg class="cx-icon cx-button__arrow" aria-hidden="true" focusable="false"><use href="#cx-icon-arrow-forward"></use></svg></a>
+    {{- else }}
+    <a class="cx-link" href="{{ .href }}">{{ .text }}{{ if .external }}<svg class="cx-icon cx-icon--sm" aria-hidden="true" focusable="false"><use href="#cx-icon-arrow-outward"></use></svg>{{ end }}</a>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{- end }}
+</li>
