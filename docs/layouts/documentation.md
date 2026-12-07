@@ -10,6 +10,8 @@ Since 1.20.0, the token table (`token-table.md`) for reference pages generated f
 
 ## Shell
 
+Every page is in the wide container, `cx-container--wide` (`size.container.wide`, 90rem), not the page container the other layouts use: the header, the landing page, the docs shell and the footer, so their edges line up. It leaves room for three columns a section's space apart (`space.section.md`). The prose still stops at `size.measure.prose`; the extra width goes to specimens, previews and the space between the columns. In Hugo, `site-header.html` adds it to the header; add it to the site's own containers.
+
 The site header and footer, and between them, on every page but the landing page, the docs shell (`docs-shell.md`): grouped page navigation on the left, the page in the middle and "On this page" (the table of contents) on the right when there is room. Below `size.breakpoint.lg` both move into the header (`site-header.md`): the page navigation into its menu, with the external links, the changelog and the theme toggle, and "On this page" into a panel that appears once the page scrolls. In Hugo, see `docs/hugo.md` (A documentation page).
 
 ## Page templates
@@ -31,7 +33,7 @@ Every shared component, plus the components whose doc lists `documentation` unde
 
 - The landing page: the head of the backdrop behind the statement and the foot behind the footer, as on a portfolio's home page (`backdrop.md`).
 - Every page in the docs shell: the side of the backdrop, down the left edge behind the navigation, fading out before the article. Below `size.breakpoint.lg`, the foot behind the footer instead.
-- The footer band. No other ornaments in articles.
+- No ornaments: no end mark, and no ornament glyphs in articles.
 
 ## Headings
 

@@ -9,7 +9,7 @@
 {{- $docs := eq $ms.layout "documentation" -}}
 {{- $external := where site.Menus.main "URL" "like" `^https?://` -}}
 <header class="cx-header{{ if $docs }} cx-header--docs{{ end }}">
-  <div class="cx-container cx-header__inner">
+  <div class="cx-container{{ if $docs }} cx-container--wide{{ end }} cx-header__inner">
     {{- if and $docs $ms.version }}
     <div class="cx-header__brand">
       <a class="cx-wordmark" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>

@@ -61,7 +61,7 @@ A site using the documentation layout (`docs/layouts/documentation.md`) puts the
 <body class="cx-backdrop-page cx-backdrop-page--side">
   {{ partial "motifspec/body-start.html" . }}
   {{ partial "motifspec/site-header.html" . }}
-  <div class="cx-container cx-docs">
+  <div class="cx-container cx-container--wide cx-docs">
     {{ partial "motifspec/docs-nav.html" . }}
     <main id="main" class="cx-docs__main" tabindex="-1" data-pagefind-body>{{ block "main" . }}{{ end }}</main>
   </div>

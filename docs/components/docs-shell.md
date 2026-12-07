@@ -23,13 +23,14 @@ tokens:
   - size.column.sidebar
   - size.target.min
   - size.target.touch
-  - space.gutter.grid
   - space.gutter.page
   - space.inline.sm
   - space.inset.md
   - space.inset.xs
+  - space.section.md
   - space.section.sm
   - space.stack.md
+  - space.stack.xl
   - space.stack.xs
 ---
 
@@ -53,7 +54,7 @@ The frame of a documentation page: grouped page navigation on the left, the page
 The site header (`site-header.md`) and footer (`site-footer.md`) go around it as on any page. The main column holds the page head, which starts with the breadcrumb (`breadcrumb.md`), and a `cx-article`, whose table of contents (`table-of-contents.md`) is "On this page".
 
 ```html {preview=true}
-<div class="cx-container cx-docs">
+<div class="cx-container cx-container--wide cx-docs">
   <nav class="cx-docs-nav" aria-label="Documentation">
     <div class="cx-docs-nav__groups">
       <ul class="cx-docs-nav__list">
@@ -117,6 +118,7 @@ In Hugo, `partial "motifspec/docs-nav.html" .` writes the navigation from the si
 - Each group's list is named by its summary (`aria-labelledby`), so a screen reader hears "Guide, list, 4 items".
 - Below `size.breakpoint.lg` the side column is hidden, and the same navigation is in the header's menu, a `<details>` that opens with Enter or Space and works without script (`site-header.md`).
 - Group summaries and links meet `size.target.min`.
+- The docked navigation hides its scrollbar, but it still scrolls with a wheel, trackpad, touch or the keyboard, and a link that takes focus is scrolled into view. The fade only shows that there's more; nothing in it is hidden from a screen reader.
 - The current page is marked in words for assistive tech (`aria-current`) and by weight and the accent rule on screen, not colour alone.
 - Pairs: `color.text.primary` and `color.text.secondary` on `color.surface.base` (7:1); the accent rule `color.accent.border` and hover rule `color.border.strong` on `color.surface.base` (3:1).
 
@@ -124,6 +126,7 @@ In Hugo, `partial "motifspec/docs-nav.html" .` writes the navigation from the si
 
 - **Without script:** from `size.breakpoint.lg` up, the navigation is shown beside the page and scrolls with it. Narrower, it is in the header's menu, and the article's own "On this page" is hidden, since the header has one.
 - **With `dist/codex.js`:** while the navigation sits beside the main column, it gets `is-docked`: it sticks below the header and scrolls on its own, sized from `--_viewport-height` and `--_header-height`, which the script keeps up to date. The current page is scrolled into the middle of the docked navigation on load. Docking is checked again on resize.
+- **Fading edges:** docked, the navigation shows no scrollbar. While there's more to scroll above or below, the script sets `data-more-before` or `data-more-after` on it, and that edge fades out over `space.stack.xl`. It checks again as the navigation scrolls, as a group opens or closes, and on resize.
 - An app that renders the shell itself does the same, or leaves it undocked.
 
 ## Specimens

@@ -39,6 +39,7 @@ tokens:
   - radius.pill
   - size.container.breakout
   - size.container.page
+  - size.container.wide
   - size.target.control
   - size.target.min
   - size.target.touch
@@ -101,7 +102,7 @@ A documentation site's header (`cx-header--docs`) also carries search, a link ou
 
 ```html
 <header class="cx-header cx-header--docs">
-  <div class="cx-container cx-header__inner">
+  <div class="cx-container cx-container--wide cx-header__inner">
     <div class="cx-header__brand">
       <a class="cx-wordmark" href="/">MotifSpec</a>
       <a class="cx-header__version" href="/reference/changelog/">v1.22.0<span class="cx-visually-hidden">, changelog</span></a>

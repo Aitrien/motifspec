@@ -1,7 +1,7 @@
 {{- /* The cx-article layout: TOC before the main column in the DOM, then prose ending in the flower end mark.
        Context: dict "page" "toc" (always | auto | never). auto shows the TOC when the content has three or more h2s
        (table-of-contents.md); a case study passes always. A documentation site (params.motifspec.layout
-       "documentation") has no end mark: its only ornament is the footer band (docs/layouts/documentation.md). */ -}}
+       "documentation") has no end mark: that layout has no ornaments (docs/layouts/documentation.md). */ -}}
 {{- $p := .page -}}
 {{- $where := "" -}}
 {{- with $p.File }}{{ $where = printf "content/%s" .Path }}{{ else }}{{ $where = $p.Path }}{{ end -}}

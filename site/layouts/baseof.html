@@ -19,7 +19,7 @@
   {{- if .IsHome }}
   <main id="main" tabindex="-1" data-pagefind-body>{{ block "main" . }}{{ end }}</main>
   {{- else }}
-  <div class="cx-container cx-docs">
+  <div class="cx-container cx-container--wide cx-docs">
     {{ partial "motifspec/docs-nav.html" . }}
     <main id="main" class="cx-docs__main" tabindex="-1" data-pagefind-body>{{ block "main" . }}{{ end }}</main>
   </div>

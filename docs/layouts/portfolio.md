@@ -34,7 +34,7 @@ Catalogue numbers belong to this layout only.
 ## Decoration
 
 - The head of the backdrop on the home page, and its foot behind the footer on every page.
-- Ornaments as `ornament.md` places them: the footer band, the prose divider, the article end mark and the 404 glyph.
+- Ornaments as `ornament.md` places them: the prose divider, the article end mark and the 404 glyph.
 
 ## Headings
 
