@@ -2,6 +2,11 @@
 
 Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entries before 1.10.0 keep the names they were released under. Versions follow the rules in `CONVENTIONS.md`: renaming or removing a semantic token is major, adding tokens, components or icons is minor, and changing a value or fixing a description is a patch. `npm run build` fails if the version in `package.json` has no entry here.
 
+## [1.27.3] - 2026-12-06
+
+### Fixed
+- Changing the theme no longer leaves buttons, tags, links and nav pills easing into their new colours after the rest of the page has changed. `dist/codex.js` sets `data-theme-switching` on `<html>` while the new theme is applied, which turns every transition off, and removes it two frames later, so the whole page changes in one frame and hover and focus still ease. It does the same when the page follows the system and the system's theme changes, and in component previews.
+
 ## [1.27.2] - 2026-12-06
 
 ### Fixed

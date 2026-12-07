@@ -17,16 +17,31 @@
   function read() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : 'auto'; } catch (e) { return 'auto'; } }
   function write(v) { try { if (v === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) { /* storage blocked: theme still applies for this view */ } }
   var shown = function (pref) { return pref === 'auto' ? sys() : pref; };
+  // The page's root, and the roots of component previews, which run in their own documents and follow the page's theme.
+  function roots() {
+    var all = [root];
+    document.querySelectorAll('.cx-preview__frame').forEach(function (f) {
+      try { var r = f.contentDocument && f.contentDocument.documentElement; if (r) all.push(r); } catch (e) { /* not ready yet */ }
+    });
+    return all;
+  }
   function apply(pref) {
-    if (pref === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', pref);
+    roots().forEach(function (r) { if (pref === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', pref); });
     var label = 'Switch to ' + (shown(pref) === 'dark' ? 'light' : 'dark') + ' theme';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.setAttribute('aria-label', label);
       var tip = b.querySelector('.cx-tooltip'); if (tip) tip.textContent = label;
     });
-    // Component previews run in their own documents; keep them in the page's theme.
-    document.querySelectorAll('.cx-preview__frame').forEach(function (f) {
-      try { var r = f.contentDocument && f.contentDocument.documentElement; if (r) { if (pref === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', pref); } } catch (e) { /* not ready yet */ }
+  }
+  // A change of theme shows in one frame. With data-theme-switching on each root, no transition runs while the new colours
+  // are applied (read offsetHeight to apply them now); two frames later transitions are back for hover and focus.
+  function change(pref) {
+    var all = roots();
+    all.forEach(function (r) { r.setAttribute('data-theme-switching', ''); });
+    apply(pref);
+    all.forEach(function (r) { void r.offsetHeight; });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { all.forEach(function (r) { r.removeAttribute('data-theme-switching'); }); });
     });
   }
 
@@ -47,7 +62,7 @@
 
   var theme = read();
   apply(theme);
-  if (system && system.addEventListener) system.addEventListener('change', function () { apply(theme); });
+  if (system && system.addEventListener) system.addEventListener('change', function () { change(theme); });
 
   // Set-up bookkeeping, so it can run on every page a Turbo visit brings in. fresh() is true the first time an
   // element is set up for a job (an element restored from Turbo's cache is a new element, so it's set up again).
@@ -404,7 +419,7 @@
       b.addEventListener('click', function () {
         var next = shown(theme) === 'dark' ? 'light' : 'dark';
         theme = next === sys() ? 'auto' : next; // matching the system again means following it again
-        apply(theme); write(theme);
+        change(theme); write(theme);
       });
     });
 
