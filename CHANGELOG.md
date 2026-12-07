@@ -8,6 +8,9 @@ Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entri
 - `size.container.wide` (90rem, from the new primitive `size.width.xxl`) and `cx-container--wide`: the documentation layout's container. Its header, landing page, docs shell and footer use it, so a docs page is up to 1520px wide with its gutters, where the other layouts stay at the page container. In Hugo, `site-header.html` adds it to a documentation site's header; a site adds it to its own containers (`docs/layouts/documentation.md`).
 - The docked docs navigation fades its top or bottom edge while there's more to scroll that way, and no longer shows a scrollbar. `dist/codex.js` sets `data-more-before` and `data-more-after` on it as it scrolls, as a group opens or closes, and on resize.
 
+### Deprecated
+- `cx-band`, the knitted ornament band at the top of the footer: footers no longer have one. The site footer's markup and the layouts leave it out, and motifspec.com's footer has dropped it. The class still renders for pages that have it until 2.0.0 removes it; its glyphs and tokens stay (`ornament.md`, Deprecated).
+
 ### Changed
 - The docs shell's columns are `space.section.md` apart (was `space.gutter.grid` between the navigation and the page), and so are the article and "On this page" inside it. At 1600px the article column is 831px wide, up from 551px; prose still stops at `size.measure.prose`.
 

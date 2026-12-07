@@ -19,11 +19,10 @@ tokens:
 
 # Ornament
 
-Yarndings 12 knitting-chart glyphs: the footer band, the prose divider, the article end mark and one empty-state glyph.
+Yarndings 12 knitting-chart glyphs: the prose divider, the article end mark and one empty-state glyph.
 
 ## When to use
 
-- `cx-band`: once per page, at the top of the footer.
 - `<hr>` in prose (or `cx-divider`): a three-stitch break between major parts.
 - `cx-end-mark`: the flower glyph after an article's last sentence.
 - `cx-ornament--lg`: one sprout on an empty state or 404.
@@ -39,7 +38,6 @@ Yarndings 12 knitting-chart glyphs: the footer band, the prose divider, the arti
 ## Markup
 
 ```html {preview=true}
-<span class="cx-band" aria-hidden="true"></span>
 <hr class="cx-divider">
 <p>Last sentence of the article.<span class="cx-end-mark" aria-hidden="true">g</span></p>
 <span class="cx-ornament cx-ornament--lg" aria-hidden="true">f</span>
@@ -59,7 +57,7 @@ Yarndings 12 knitting-chart glyphs: the footer band, the prose divider, the arti
 | diamond | Diamonds and rings | diamond `–` (U+2013), diamond-nested `p`, ring `?` |
 | mark | Corners, bars, dots, triangles | summit `·` (U+00B7), corner-top-left `/`, bar `(`, dot `.` |
 
-`codex.glyphs.roles` fixes the glyphs for the system's own ornaments (band, divider, end mark, empty state); anything else may use any approved glyph. motifspec.com's Ornaments page lists every glyph.
+`codex.glyphs.roles` fixes the glyphs for the system's own ornaments (divider, end mark, empty state); anything else may use any approved glyph. motifspec.com's Ornaments page lists every glyph.
 
 ## Do
 
@@ -78,7 +76,11 @@ Yarndings 12 knitting-chart glyphs: the footer band, the prose divider, the arti
 
 - Every ornament is `aria-hidden="true"` or generated content with no text equivalent.
 - `<hr>` keeps its separator role.
-- Pair: `color.ornament.rest` on `color.surface.base` (3:1) so the band is visible, although it carries no information.
+- Pair: `color.ornament.rest` on `color.surface.base` (3:1) so an ornament is visible, although it carries no information.
+
+## Deprecated
+
+- `cx-band`, the knitted band across the top of the footer, since 1.28.0. Leave it out: a footer has no ornament. The class still renders, for pages that have it, until 2.0.0 removes it; the band's glyphs stay in `codex.glyphs.roles`.
 
 ## Specimens
 
@@ -86,10 +88,6 @@ For the Components page: each variant at a glance. Ids start "sp-"; `wide=true` 
 
 ```html {specimen="Single"}
 <span class="cx-ornament cx-ornament--lg" aria-hidden="true">f</span>
-```
-
-```html {specimen="Band" wide=true}
-<span class="cx-band" aria-hidden="true"></span>
 ```
 
 ```html {specimen="End mark"}

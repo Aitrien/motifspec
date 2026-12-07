@@ -33,7 +33,7 @@ Every shared component, plus the components whose doc lists `documentation` unde
 
 - The landing page: the head of the backdrop behind the statement and the foot behind the footer, as on a portfolio's home page (`backdrop.md`).
 - Every page in the docs shell: the side of the backdrop, down the left edge behind the navigation, fading out before the article. Below `size.breakpoint.lg`, the foot behind the footer instead.
-- The footer band. No other ornaments in articles.
+- No ornaments: no end mark, and no ornament glyphs in articles.
 
 ## Headings
 

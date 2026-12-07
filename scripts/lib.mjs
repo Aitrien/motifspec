@@ -253,7 +253,7 @@ export function docAsJsx(md) {
 export const DOC_SELECTORS = {
   'site-header': ['.cx-header', '.cx-wordmark', '.cx-nav', '.cx-theme-toggle', '.cx-skip-link', '.cx-container'],
   'backdrop': ['.cx-backdrop', '.cx-backdrop-page'],
-  'site-footer': ['.cx-footer', '.cx-band', '.cx-version'],
+  'site-footer': ['.cx-footer', '.cx-version'],
   'accession-label': ['.cx-label', '.cx-id', '.cx-status'],
   'project-card': ['.cx-cards', '.cx-card'],
   'post-list-item': ['.cx-posts', '.cx-post'],

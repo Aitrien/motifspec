@@ -422,7 +422,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
 :is(button, a, [tabindex]):is(:hover, :focus-visible):not(.is-tooltip-dismissed) > .cx-tooltip,
 label:is(:hover, :has(:focus-visible)):not(.is-tooltip-dismissed) > .cx-tooltip { opacity: 1; visibility: visible; }
 
-/* ------------------------------------------------------------ footer and ornament band */
+/* ------------------------------------------------------------ footer */
+/* Deprecated since 1.28.0, removed in 2.0.0: the ornament band at the top of the footer. Footers no longer have one; it
+   still renders for pages that do (ornament.md, Deprecated). */
 .cx-band {
   display: block; overflow: hidden; white-space: nowrap; user-select: none;
   font-family: var(--cx-font-family-ornament); font-size: var(--cx-size-ornament-sm); line-height: var(--cx-font-line-height-display);

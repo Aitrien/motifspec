@@ -7,13 +7,10 @@ tokens:
   - border.width.hairline
   - color.border.subtle
   - color.link.hover
-  - color.ornament.rest
   - color.surface.raised
   - color.text.muted
   - color.text.secondary
   - font.family.mono
-  - font.family.ornament
-  - font.line-height.display
   - font.line-height.ui
   - font.size.label
   - font.size.small
@@ -21,7 +18,6 @@ tokens:
   - font.weight.ui
   - size.column.sidebar
   - size.measure.caption
-  - size.ornament.sm
   - size.target.min
   - space.gutter.grid
   - space.inline.lg
@@ -35,7 +31,7 @@ tokens:
 
 # Site footer
 
-The closing band of every page: a knitted ornament band, grouped links, a colophon and the legal line.
+The closing band of every page: grouped links, a colophon and the legal line.
 
 ## When to use
 
@@ -51,7 +47,6 @@ The closing band of every page: a knitted ornament band, grouped links, a coloph
 
 ```html {preview=true}
 <footer class="cx-footer">
-  <span class="cx-band" aria-hidden="true"></span>
   <div class="cx-container">
     <div class="cx-footer__grid">
       <div>
@@ -83,21 +78,19 @@ The closing band of every page: a knitted ornament band, grouped links, a coloph
 
 - Let the groups wrap. Each is an equal-width column: a link list needs half of `size.column.sidebar`, a paragraph (the colophon) a whole one. On a phone the link lists sit side by side in two columns and the colophon takes the full row below; with room, all of them share one row.
 - Keep two to four columns; the grid wraps on its own.
-- Use the footer band as the page's single ornament when the page has no other.
 - On a backdrop page, let the footer sit on the frost: `cx-backdrop-page` removes its raised surface, and the bottom fade starts above it.
 - Put the MotifSpec version in the base row on sites that consume it, as a `cx-version` link to motifspec.com (`showcase` in `package.json`, also served in `dist/tokens.json`). Its tooltip opens above (`cx-tooltip--above`) because it sits at the bottom of the page.
 - Point "Back to top" at `#top` and give no element that id. With no `#top` element, the browser scrolls to the top of the document; an id on the sticky header would leave the page where it is, because a stuck header is already in view.
 
 ## Don't
 
-- Don't add a second ornament band elsewhere on the same page.
+- Don't put an ornament band (`cx-band`, deprecated) at its top.
 - Don't put social icons in place of text links. Name each destination.
 - Mark links that leave the site with `arrow-outward` after the text; the only other footer icons are `rss` and `arrow-upward`.
 
 ## Accessibility
 
 - `<footer>` is the page's contentinfo landmark; column headings are `<h2>` so they appear in the headings list.
-- The band is `aria-hidden="true"` and has no text alternative because it carries no meaning.
 - Links are at least 24px tall (`size.target.min`).
 - Pairs: `color.text.secondary` on `color.surface.raised` (7:1); `color.text.muted` on `color.surface.raised` (4.5:1, labels only). On a backdrop page the frost is measured as `color.surface.base`; the contour lines beneath it are not part of the check.
 
