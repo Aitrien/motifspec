@@ -671,10 +671,22 @@
         root.style.setProperty('--_viewport-height', window.innerHeight + 'px');
         nav.classList.toggle('is-docked', Math.abs(nav.offsetTop - main.offsetTop) < 1);
       };
-      dock(); watch('resize', docs, dock);
+      // Docked, the navigation has no scrollbar: mark each edge with more to scroll past it, which the stylesheet fades.
+      var edges = function () {
+        var docked = nav.classList.contains('is-docked');
+        var before = nav.scrollTop, after = nav.scrollHeight - nav.clientHeight - nav.scrollTop;
+        nav.toggleAttribute('data-more-before', docked && before > 1);
+        nav.toggleAttribute('data-more-after', docked && after > 1);
+      };
+      dock(); watch('resize', docs, function () { dock(); edges(); });
       // Bring the current page into view inside the docked navigation.
       var current = nav.querySelector('[aria-current="page"]');
       if (current && nav.classList.contains('is-docked') && current.offsetTop > nav.clientHeight / 2) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
+      nav.addEventListener('scroll', edges, { passive: true });
+      // Opening or closing a group changes how far there is to scroll.
+      var groups = nav.querySelector('.cx-docs-nav__groups');
+      if (groups && 'ResizeObserver' in window) observe(docs, new ResizeObserver(edges), groups);
+      edges();
     });
 
     // Table of contents: dock beside the article when there is room, and mark the current section.

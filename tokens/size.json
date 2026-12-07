@@ -47,6 +47,15 @@
           "$extensions": {
             "codex.tier": "primitive"
           }
+        },
+        "xxl": {
+          "$value": {
+            "value": 90,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "codex.tier": "primitive"
+          }
         }
       },
       "measure": {
@@ -258,6 +267,10 @@
       "breakout": {
         "$value": "{primitive.size.width.lg}",
         "$description": "Max width for wide figures, tables and code blocks that break out of the prose column."
+      },
+      "wide": {
+        "$value": "{primitive.size.width.xxl}",
+        "$description": "Max width of the page container in the documentation layout (cx-container--wide): room for the page navigation, the page and On this page side by side, with space between them."
       }
     },
     "measure": {

@@ -62,6 +62,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   padding-left: max(var(--cx-space-gutter-page), env(safe-area-inset-left, 0px));
   padding-right: max(var(--cx-space-gutter-page), env(safe-area-inset-right, 0px));
 }
+/* The documentation layout's container: its header, landing page, docs shell and footer all use it, so their edges line up. */
+.cx-container--wide { max-width: calc(var(--cx-size-container-wide) + 2 * var(--cx-space-gutter-page)); }
 .cx-stack { display: flex; flex-direction: column; gap: var(--cx-space-stack-lg); }
 .cx-section { padding-block: var(--cx-space-section-sm); }
 .cx-section + .cx-section { border-top: var(--cx-border-width-hairline) solid var(--cx-color-border-subtle); }
@@ -74,15 +76,23 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 /* ------------------------------------------------------------ docs shell (documentation layout) */
 /* A side column of page navigation beside the main column, inside the page container. The main column holds the
-   page head and a cx-article, so "On this page" sits on the right when there is room for it. */
-.cx-docs { display: grid; grid-template-columns: var(--cx-size-column-sidebar) minmax(0, 1fr); align-items: start; gap: 0 var(--cx-space-gutter-grid); }
+   page head and a cx-article, so "On this page" sits on the right when there is room for it. The three columns are a
+   section's space apart, so each reads on its own. */
+.cx-docs { display: grid; grid-template-columns: var(--cx-size-column-sidebar) minmax(0, 1fr); align-items: start; gap: 0 var(--cx-space-section-md); }
+.cx-docs .cx-article { column-gap: var(--cx-space-section-md); }
 .cx-docs__main { min-width: 0; padding-bottom: var(--cx-space-section-sm); }
 .cx-docs-nav { min-width: 0; padding-block: var(--cx-space-section-sm); font-size: var(--cx-font-size-small); }
-/* Docked by dist/codex.js while it sits beside the main column: it stays in view and scrolls on its own. */
+/* Docked by dist/codex.js while it sits beside the main column: it stays in view and scrolls on its own, with no scrollbar.
+   An edge with more to scroll past it fades out instead; the script sets data-more-before and data-more-after while there is. */
 .cx-docs-nav.is-docked {
+  --_fade-before: 0px; --_fade-after: 0px;
   position: sticky; top: var(--_header-height, var(--cx-size-target-touch));
-  max-height: calc(var(--_viewport-height) - var(--_header-height, var(--cx-size-target-touch))); overflow-y: auto; scrollbar-width: thin;
+  max-height: calc(var(--_viewport-height) - var(--_header-height, var(--cx-size-target-touch))); overflow-y: auto; scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, transparent, currentColor var(--_fade-before), currentColor calc(100% - var(--_fade-after)), transparent);
 }
+.cx-docs-nav.is-docked::-webkit-scrollbar { display: none; }
+.cx-docs-nav.is-docked[data-more-before] { --_fade-before: var(--cx-space-stack-xl); }
+.cx-docs-nav.is-docked[data-more-after] { --_fade-after: var(--cx-space-stack-xl); }
 .cx-docs-nav__group > summary::-webkit-details-marker { display: none; }
 .cx-docs-nav__group[open] > summary .cx-icon { transform: rotate(180deg); }
 .cx-docs-nav__groups { display: flex; flex-direction: column; gap: var(--cx-space-stack-md); }

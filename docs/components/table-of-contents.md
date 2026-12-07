@@ -29,6 +29,7 @@ tokens:
   - space.inline.sm
   - space.inset.md
   - space.inset.xs
+  - space.section.md
   - space.section.sm
   - space.stack.xl
 ---
