@@ -1056,7 +1056,7 @@
       },
       "accent": {
         "$value": "{primitive.color.sap.700}",
-        "$description": "Short accent text: accession numbers, eyebrow labels, the current nav item. Never for paragraphs; use color.link.* for links.",
+        "$description": "Short accent text: accession numbers, eyebrow labels, the current nav item, a feature card's mark. Never for paragraphs; use color.link.* for links.",
         "$extensions": {
           "codex.modes": {
             "dark": "{primitive.color.sap.300}"
@@ -1068,6 +1068,10 @@
             },
             {
               "token": "color.surface.raised",
+              "min": 4.5
+            },
+            {
+              "token": "color.surface.selected",
               "min": 4.5
             }
           ]

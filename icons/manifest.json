@@ -126,6 +126,22 @@
     "calendar": {
       "symbol": "calendar_today",
       "use": "The button that opens a date field’s calendar, and the native date field’s picker."
+    },
+    "palette": {
+      "symbol": "palette",
+      "use": "Feature card mark: a design language, or its foundations (colour, type, space and motion)."
+    },
+    "stacks": {
+      "symbol": "stacks",
+      "use": "Feature card mark: rules or content served in layers."
+    },
+    "verified": {
+      "symbol": "verified",
+      "use": "Feature card mark: checking or validation."
+    },
+    "document": {
+      "symbol": "description",
+      "use": "Feature card mark: a single source of truth, or a written specification."
     }
   }
 }

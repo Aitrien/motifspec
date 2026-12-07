@@ -1,6 +1,6 @@
 # Contrast report (generated)
 
-107 declared pairs, each measured in both themes. Target is the pair's `min`.
+108 declared pairs, each measured in both themes. Target is the pair's `min`.
 
 | Foreground | Background | Min | Light | Dark | Result |
 |---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | `color.text.muted` | `color.surface.hover` | 4.5 | 6.29 | 5.09 | pass |
 | `color.text.accent` | `color.surface.base` | 4.5 | 6.41 | 9.18 | pass |
 | `color.text.accent` | `color.surface.raised` | 4.5 | 6.77 | 8.12 | pass |
+| `color.text.accent` | `color.surface.selected` | 4.5 | 6.06 | 7.15 | pass |
 | `color.text.inverse` | `color.surface.inverse` | 7 | 13.61 | 12.71 | pass |
 | `color.text.on-accent` | `color.accent.fill.rest` | 4.5 | 6.77 | 12.02 | pass |
 | `color.text.on-accent` | `color.accent.fill.hover` | 4.5 | 11.20 | 15.03 | pass |

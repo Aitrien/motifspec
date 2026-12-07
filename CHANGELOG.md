@@ -2,6 +2,28 @@
 
 Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entries before 1.10.0 keep the names they were released under. Versions follow the rules in `CONVENTIONS.md`: renaming or removing a semantic token is major, adding tokens, components or icons is minor, and changing a value or fixing a description is a patch. `npm run build` fails if the version in `package.json` has no entry here.
 
+## [1.29.0] - 2026-12-07
+
+### Added
+- Feature card (`feature-card.md`, shared): a short block for one idea or one destination, in a set of cards side by side (`cx-features`, `cx-feature`). It has an optional head with a mark (an icon that names the card's subject, or the card's number when the cards are steps in order) and a label, a title and a sentence or two. A card is either one link that covers it, on its title or on a line at its foot, or it has its own actions: a primary button and at most one other link. In Hugo, `motifspec/feature-card.html` writes one.
+- Four icons for a feature card's mark: `palette`, `stacks`, `verified` and `document`. An icon that names a card's subject is a new role in `icon.md`, the one exception to icons never being decoration, and only when every card in the set has one.
+- `cx-page-head--landing`, a landing page's statement: the heading and lede together, then the actions and any note a step further apart, and a section's space before what follows. `cx-page-head__note` is a short note under it, such as a status label and a sentence.
+- `color.text.accent` may sit on `color.surface.selected` (6.1:1 in light, 7.2:1 in dark), for a feature card's mark.
+
+### Changed
+- motifspec.com's home page:
+  - **Statement:** "A design language AI assistants build to", with no eyebrow.
+  - **Lede:** describes MotifSpec as an example of how a design language can be structured to give AI assistants reliable specifications and clear design constraints.
+  - **Status:** an "In development" note says MotifSpec ships with its own design language and that bringing your own is in progress.
+  - **Why MotifSpec:** a sentence and four feature cards.
+  - **Steps:** "Start in three steps" as numbered cards.
+  - **Where to go:** the sections as cards.
+  - **Markdown copy:** the home page's Markdown copy carries the same.
+
+### Fixed
+- The links that cover a project card and a post list item now reach over their borders, so pointing at a card's border hovers and clicks its link, as pointing inside it does.
+- The README's icon count (34, not 16) and its decoration row, which still named the footer band.
+
 ## [1.28.0] - 2026-12-06
 
 ### Added
