@@ -53,6 +53,7 @@ tokens:
   - space.stack.lg
   - space.stack.md
   - space.stack.sm
+  - space.stack.xl
   - space.stack.xs
 ---
 
@@ -145,7 +146,7 @@ A documentation site's header (`cx-header--docs`) also carries search, a link ou
 |---|---|---|
 | At the top of the page | The wordmark in full with the version, search (an icon) and the menu | The wordmark in full with the version, search (a field), the links out and the theme toggle |
 | Scrolled | A compact wordmark, "On this page", search and the menu | The same, with a compact wordmark and no version |
-| The menu | A sheet under the bar: the page navigation scrolls; the external links, the changelog with the version, and the theme toggle stay at the bottom | Not shown: the side column has the navigation |
+| The menu | A sheet under the bar: the page navigation scrolls, with no scrollbar and its edges fading while there's more to scroll (`docs-shell.md`); the external links, the changelog with the version, and the theme toggle stay at the bottom | Not shown: the side column has the navigation |
 | "On this page" | A panel under the bar, with Back to top and the page's sections | Not shown: the article has its own |
 
 "On this page" is written only for a page whose article shows a table of contents: three or more h2s, and no `toc: false`. In Hugo, `partial "motifspec/site-header.html" .` writes all of this when `params.motifspec.layout` is `"documentation"`, with the menu's page navigation from `docs-nav-groups.html` and the toggle from `theme-toggle.html` (`docs/hugo.md`). A portfolio's header has none of these.

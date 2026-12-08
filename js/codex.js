@@ -91,6 +91,34 @@
     observers.push({ el: el, observer: observer });
     return observer;
   }
+  // A navigation that scrolls on its own has no scrollbar: mark each edge with more to scroll past it, which the
+  // stylesheet fades. on() says whether it is scrolling on its own now. Checked as it scrolls, as it or its contents
+  // change size (a group opens, the menu opens), and on resize.
+  function fadeEdges(scroller, on, owner) {
+    var edges = function () {
+      var active = on(), before = scroller.scrollTop, after = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+      scroller.toggleAttribute('data-more-before', active && before > 1);
+      scroller.toggleAttribute('data-more-after', active && after > 1);
+    };
+    scroller.addEventListener('scroll', edges, { passive: true });
+    if ('ResizeObserver' in window) {
+      var sizes = observe(owner, new ResizeObserver(edges), scroller);
+      if (scroller.firstElementChild) sizes.observe(scroller.firstElementChild);
+    }
+    watch('resize', owner, edges);
+    edges();
+    return edges;
+  }
+  // A tooltip opens where its modifiers put it: below or above the control, at its right edge or its left. If it
+  // wouldn't fit in the window there, it opens on the side with more room, and at the edge that keeps it in view.
+  function placeTooltip(t) {
+    t.classList.remove('is-above', 'is-below', 'is-start', 'is-end');
+    var gap = px('--cx-space-inset-xs'), w = document.documentElement.clientWidth, h = window.innerHeight;
+    var tip = t.getBoundingClientRect(), host = t.parentElement.getBoundingClientRect();
+    if (tip.bottom > h - gap || tip.top < gap) t.classList.add(host.top > h - host.bottom ? 'is-above' : 'is-below');
+    if (tip.left < gap) t.classList.add('is-start');
+    else if (tip.right > w - gap) t.classList.add('is-end');
+  }
   function sweep() {
     observers = observers.filter(function (o) { if (o.el.isConnected) return true; o.observer.disconnect(); return false; });
   }
@@ -423,13 +451,16 @@
       });
     });
 
-    // Tooltips: a dismissed one comes back once the pointer or focus leaves its host.
+    // Tooltips: placed in view as they show, and a dismissed one comes back once the pointer or focus leaves its host.
     each('.cx-tooltip', function (t) {
       var host = t.parentElement;
       if (!fresh(host, 'tooltip')) return;
       var reset = function () { host.classList.remove('is-tooltip-dismissed'); };
       host.addEventListener('mouseleave', reset);
       host.addEventListener('focusout', reset);
+      var place = function () { placeTooltip(t); };
+      host.addEventListener('mouseenter', place);
+      host.addEventListener('focusin', place);
     });
 
     // The sticky header's height, for scroll-padding-top and the docked TOC: it wraps to two rows on narrow screens.
@@ -686,22 +717,16 @@
         root.style.setProperty('--_viewport-height', window.innerHeight + 'px');
         nav.classList.toggle('is-docked', Math.abs(nav.offsetTop - main.offsetTop) < 1);
       };
-      // Docked, the navigation has no scrollbar: mark each edge with more to scroll past it, which the stylesheet fades.
-      var edges = function () {
-        var docked = nav.classList.contains('is-docked');
-        var before = nav.scrollTop, after = nav.scrollHeight - nav.clientHeight - nav.scrollTop;
-        nav.toggleAttribute('data-more-before', docked && before > 1);
-        nav.toggleAttribute('data-more-after', docked && after > 1);
-      };
-      dock(); watch('resize', docs, function () { dock(); edges(); });
+      dock(); watch('resize', docs, dock);
       // Bring the current page into view inside the docked navigation.
       var current = nav.querySelector('[aria-current="page"]');
       if (current && nav.classList.contains('is-docked') && current.offsetTop > nav.clientHeight / 2) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
-      nav.addEventListener('scroll', edges, { passive: true });
-      // Opening or closing a group changes how far there is to scroll.
-      var groups = nav.querySelector('.cx-docs-nav__groups');
-      if (groups && 'ResizeObserver' in window) observe(docs, new ResizeObserver(edges), groups);
-      edges();
+      fadeEdges(nav, function () { return nav.classList.contains('is-docked'); }, docs);
+    });
+
+    // The menu sheet's navigation scrolls on its own too, and fades its edges the same way.
+    each('.cx-header__sheet-body', function (body) {
+      if (fresh(body, 'fade')) fadeEdges(body, function () { return true; }, body);
     });
 
     // Table of contents: dock beside the article when there is room, and mark the current section.

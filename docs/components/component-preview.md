@@ -7,8 +7,11 @@ tokens:
   - border.width.hairline
   - color.border.default
   - color.surface.base
+  - font.line-height.ui
+  - font.size.label
   - size.column.card
   - space.inset.md
+  - space.inset.xs
   - space.stack.lg
 ---
 
@@ -64,7 +67,7 @@ The frame's document has the theme snippet (`dist/theme-init.js`), `codex.css`, 
 
 `dist/codex.js` does this on the page and in the frame; a site that renders previews itself does the same.
 
-- **Size:** when a frame loads, its height (`--_frame-height`) is set to the body of its document, and kept there with a ResizeObserver as the example changes.
+- **Size:** when a frame loads, its height (`--_frame-height`) is set to the body of its document, and kept there with a ResizeObserver as the example changes. An example with a tooltip keeps room for one under it, so a tooltip below a control in a short example shows whole.
 - **Theme:** the frame's document reads the stored theme like any page, and when the page's theme toggle is used, `data-theme` is set on the frame's root too.
 - **Links:** inside a preview (`body.cx-preview-body`), clicks on links don't navigate.
 - **Scripts:** the example's own behaviour, such as a theme toggle or a copy button, runs inside the frame from `codex.js`.

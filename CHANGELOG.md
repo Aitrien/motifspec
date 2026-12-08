@@ -2,6 +2,13 @@
 
 Every release of MotifSpec (named brand-codex until 1.10.0), newest first. Entries before 1.10.0 keep the names they were released under. Versions follow the rules in `CONVENTIONS.md`: renaming or removing a semantic token is major, adding tokens, components or icons is minor, and changing a value or fixing a description is a patch. `npm run build` fails if the version in `package.json` has no entry here.
 
+## [1.29.1] - 2026-12-08
+
+### Fixed
+- Tooltips stay in view. As one shows, `dist/codex.js` measures it where its modifiers put it, and if it would leave the window it opens on the side of the control with more room (`is-above`, `is-below`) and lines up with the edge that keeps it in view (`is-start`, `is-end`). The theme toggle at the foot of the docs menu no longer opens its tooltip below the screen.
+- A component preview with a tooltip keeps room for one under it, so a tooltip in a short example, such as the theme toggle on the Tooltip page, no longer runs out of the frame.
+- The docs menu's navigation, below `size.breakpoint.lg`, hides its scrollbar and fades its edges while there's more to scroll, as the docked navigation does. Both use one helper in `dist/codex.js` and one set of rules in `codex.css`.
+
 ## [1.29.0] - 2026-12-07
 
 ### Added
