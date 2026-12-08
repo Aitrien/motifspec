@@ -126,7 +126,7 @@ In Hugo, `partial "motifspec/docs-nav.html" .` writes the navigation from the si
 
 - **Without script:** from `size.breakpoint.lg` up, the navigation is shown beside the page and scrolls with it. Narrower, it is in the header's menu, and the article's own "On this page" is hidden, since the header has one.
 - **With `dist/codex.js`:** while the navigation sits beside the main column, it gets `is-docked`: it sticks below the header and scrolls on its own, sized from `--_viewport-height` and `--_header-height`, which the script keeps up to date. The current page is scrolled into the middle of the docked navigation on load. Docking is checked again on resize.
-- **Fading edges:** docked, the navigation shows no scrollbar. While there's more to scroll above or below, the script sets `data-more-before` or `data-more-after` on it, and that edge fades out over `space.stack.xl`. It checks again as the navigation scrolls, as a group opens or closes, and on resize.
+- **Fading edges:** docked, the navigation shows no scrollbar, and nor does the menu sheet's navigation below `size.breakpoint.lg` (`site-header.md`). While there's more to scroll above or below, the script sets `data-more-before` or `data-more-after` on it, and that edge fades out over `space.stack.xl`. It checks again as the navigation scrolls, as a group opens or closes, and on resize.
 - An app that renders the shell itself does the same, or leaves it undocked.
 
 ## Specimens

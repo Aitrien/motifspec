@@ -14,6 +14,7 @@ tokens:
   - motion.duration.fast
   - motion.easing.standard
   - size.column.card
+  - space.inset.md
   - space.inset.sm
   - space.inset.xs
 ---
@@ -47,7 +48,7 @@ The tooltip is a child of the control, so hover and focus on the control reveal 
 </button>
 ```
 
-It opens below the control, aligned to its right edge. Add `cx-tooltip--start` to align it to the left edge instead, for controls near the left of the screen, and `cx-tooltip--above` to open it above the control, for controls near the bottom of the page (the footer version link).
+It opens below the control, aligned to its right edge. Add `cx-tooltip--start` to align it to the left edge instead, for controls near the left of the screen, and `cx-tooltip--above` to open it above the control, for controls near the bottom of the page (the footer version link). With `dist/codex.js`, a tooltip that wouldn't fit in the window where these put it opens on the other side or at the other edge, so it stays in view (Behaviour).
 
 ## Do
 
@@ -72,6 +73,7 @@ It opens below the control, aligned to its right edge. Add `cx-tooltip--start` t
 ## Behaviour
 
 - Showing is CSS: the tooltip appears while its control is hovered or has `:focus-visible`.
+- **Placing:** as a tooltip shows, on hover or focus, `dist/codex.js` measures it where its modifiers put it. If it would cross the top or bottom of the window, it gets `is-above` or `is-below`, whichever side of the control has more room; if it would cross the left or right, it gets `is-start` or `is-end`, so it lines up with the edge that keeps it in view. Inside a component preview, that window is the preview's frame.
 - `dist/codex.js` adds dismissal: Escape adds `is-tooltip-dismissed` to every tooltip's control, hiding it without moving the pointer or focus. The class is removed when the pointer leaves the control or focus moves away. An app that renders tooltips itself does the same.
 
 ## Specimens

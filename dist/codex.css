@@ -2,7 +2,7 @@
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Yarndings 12"; src: url("../fonts/yarndings-12-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 
-/* MotifSpec 1.29.0 — generated from tokens/*.json. Do not edit.
+/* MotifSpec 1.29.1 — generated from tokens/*.json. Do not edit.
    Themes: semantic colours use light-dark(); color-scheme follows the system unless
    <html data-theme="light|dark"> pins it. --cx-primitive-* are for this file only. */
 :root {
@@ -569,17 +569,20 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .cx-docs .cx-article { column-gap: var(--cx-space-section-md); }
 .cx-docs__main { min-width: 0; padding-bottom: var(--cx-space-section-sm); }
 .cx-docs-nav { min-width: 0; padding-block: var(--cx-space-section-sm); font-size: var(--cx-font-size-small); }
-/* Docked by dist/codex.js while it sits beside the main column: it stays in view and scrolls on its own, with no scrollbar.
-   An edge with more to scroll past it fades out instead; the script sets data-more-before and data-more-after while there is. */
+/* Docked by dist/codex.js while it sits beside the main column: it stays in view and scrolls on its own. */
 .cx-docs-nav.is-docked {
-  --_fade-before: 0px; --_fade-after: 0px;
   position: sticky; top: var(--_header-height, var(--cx-size-target-touch));
-  max-height: calc(var(--_viewport-height) - var(--_header-height, var(--cx-size-target-touch))); overflow-y: auto; scrollbar-width: none;
+  max-height: calc(var(--_viewport-height) - var(--_header-height, var(--cx-size-target-touch))); overflow-y: auto;
+}
+/* A navigation that scrolls on its own, the docked one and the menu sheet's, has no scrollbar. An edge with more to
+   scroll past it fades out instead; dist/codex.js sets data-more-before and data-more-after while there is. */
+:is(.cx-docs-nav.is-docked, .cx-header__sheet-body) {
+  --_fade-before: 0px; --_fade-after: 0px; scrollbar-width: none;
   mask-image: linear-gradient(to bottom, transparent, currentColor var(--_fade-before), currentColor calc(100% - var(--_fade-after)), transparent);
 }
-.cx-docs-nav.is-docked::-webkit-scrollbar { display: none; }
-.cx-docs-nav.is-docked[data-more-before] { --_fade-before: var(--cx-space-stack-xl); }
-.cx-docs-nav.is-docked[data-more-after] { --_fade-after: var(--cx-space-stack-xl); }
+:is(.cx-docs-nav.is-docked, .cx-header__sheet-body)::-webkit-scrollbar { display: none; }
+:is(.cx-docs-nav.is-docked, .cx-header__sheet-body)[data-more-before] { --_fade-before: var(--cx-space-stack-xl); }
+:is(.cx-docs-nav.is-docked, .cx-header__sheet-body)[data-more-after] { --_fade-after: var(--cx-space-stack-xl); }
 .cx-docs-nav__group > summary::-webkit-details-marker { display: none; }
 .cx-docs-nav__group[open] > summary .cx-icon { transform: rotate(180deg); }
 .cx-docs-nav__groups { display: flex; flex-direction: column; gap: var(--cx-space-stack-md); }
@@ -775,6 +778,10 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 .cx-preview > .cx-code { margin: 0; border: 0; }
 .cx-preview-body { margin: 0; padding: var(--cx-space-inset-md); background: var(--cx-color-surface-base); }
+/* An example with a tooltip keeps room for one under it, so a tooltip below a control in a short example shows whole. */
+.cx-preview-body:has(.cx-tooltip) {
+  padding-block-end: calc(var(--cx-space-inset-md) + var(--cx-font-size-label) * var(--cx-font-line-height-ui) + 3 * var(--cx-space-inset-xs));
+}
 
 /* ------------------------------------------------------------ steps (a numbered procedure) */
 .cx-steps, .cx-prose .cx-steps { margin: 0; padding: 0; list-style: none; counter-reset: cx-step; }
@@ -901,6 +908,11 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 .cx-tooltip--start { right: auto; left: 0; }
 .cx-tooltip--above { top: auto; bottom: 100%; border-top: 0; border-bottom: var(--cx-space-inset-xs) solid transparent; }
+/* Set by dist/codex.js as a tooltip shows, when it wouldn't fit in the window where the modifiers put it. */
+.cx-tooltip.is-above { top: auto; bottom: 100%; border-top: 0; border-bottom: var(--cx-space-inset-xs) solid transparent; }
+.cx-tooltip.is-below { top: 100%; bottom: auto; border-bottom: 0; border-top: var(--cx-space-inset-xs) solid transparent; }
+.cx-tooltip.is-start { right: auto; left: 0; }
+.cx-tooltip.is-end { left: auto; right: 0; }
 
 /* Version link: a version number that opens the changelog. */
 .cx-version {
